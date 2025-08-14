@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMaps AI - Generador Inteligente de Mapas Mentales</title>
+    <link rel="stylesheet" href="styles-modern.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🧠</span>
+                    <span class="logo-text">MindMaps AI</span>
+                </div>
+                <p class="header-subtitle">Transforma tu contenido en mapas mentales inteligentes</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-container">
+            <!-- Initial State: Input Interface -->
+            <div id="inputInterface" class="input-interface">
+                <div class="welcome-section">
+                    <h1 class="welcome-title">¿Qué mapa mental quieres crear hoy?</h1>
+                    <p class="welcome-description">Sube documentos o escribe tu contenido para generar mapas mentales estructurados automáticamente</p>
+                </div>
+
+                <!-- Modern Input Area -->
+                <div class="modern-input-container">
+                    <div class="input-wrapper">
+                        <!-- Text Input Area -->
+                        <div class="text-input-wrapper">
+                            <div class="input-container">
+                                <textarea 
+                                    id="textInput" 
+                                    placeholder="Escribe o pega tu contenido aquí para generar un mapa mental..."
+                                    class="modern-textarea"
+                                ></textarea>
+                                
+                                <!-- Input Actions -->
+                                <div class="input-actions">
+                                    <div class="action-left">
+                                        <button type="button" class="action-btn attach-btn" id="attachBtn">
+                                            📎
+                                            <span class="btn-tooltip">Adjuntar</span>
+                                        </button>
+                                    </div>
+                                    <div class="action-right">
+                                        <button type="button" class="action-btn clear-btn" id="clearBtn">
+                                            🗑️ Limpiar
+                                        </button>
+                                        <button type="button" class="action-btn generate-btn" id="generateBtn" disabled>
+                                            ⚡ Generar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- File Upload Area -->
+                        <div class="upload-section" id="uploadSection">
+                            <div class="upload-area" id="fileUploadArea">
+                                <div class="upload-content">
+                                    <div class="upload-icon">📁</div>
+                                    <h3>Arrastra archivos aquí</h3>
+                                    <p>o haz clic para seleccionar</p>
+                                    <div class="supported-formats">
+                                        <span class="format-tag">PDF</span>
+                                        <span class="format-tag">Imágenes</span>
+                                        <span class="format-tag">Audio</span>
+                                        <span class="format-tag">Video</span>
+                                    </div>
+                                </div>
+                                <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,.mp4,.mp3,.wav,.avi,.mov" multiple hidden>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="quick-actions">
+                            <button type="button" class="quick-action-btn" data-template="meeting">
+                                📅 <span>Resumen de Reunión</span>
+                            </button>
+                            <button type="button" class="quick-action-btn" data-template="brainstorm">
+                                💡 <span>Lluvia de Ideas</span>
+                            </button>
+                            <button type="button" class="quick-action-btn" data-template="study">
+                                📚 <span>Material de Estudio</span>
+                            </button>
+                            <button type="button" class="quick-action-btn" data-template="project">
+                                🎯 <span>Planificación de Proyecto</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Processing State -->
+            <div id="processingInterface" class="processing-interface hidden">
+                <div class="processing-content">
+                    <div class="processing-animation">
+                        <div class="neural-network">
+                            <div class="brain-icon">🧠</div>
+                            <div class="processing-dots">
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <h2 class="processing-title">Generando tu mapa mental</h2>
+                    <p class="processing-description">Analizando contenido y creando estructura conceptual...</p>
+                    <div class="processing-steps">
+                        <div class="step active" data-step="1">
+                            <span class="step-number">1</span>
+                            <span class="step-text">Analizando contenido</span>
+                        </div>
+                        <div class="step" data-step="2">
+                            <span class="step-number">2</span>
+                            <span class="step-text">Identificando conceptos clave</span>
+                        </div>
+                        <div class="step" data-step="3">
+                            <span class="step-number">3</span>
+                            <span class="step-text">Estructurando relaciones</span>
+                        </div>
+                        <div class="step" data-step="4">
+                            <span class="step-number">4</span>
+                            <span class="step-text">Generando mapa visual</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result State: Mind Map Viewer -->
+            <div id="mindmapInterface" class="mindmap-interface hidden">
+                <div class="mindmap-header">
+                    <div class="mindmap-title-section">
+                        <h2 id="mindmapTitle" class="mindmap-title">Mapa Mental Generado</h2>
+                        <p class="mindmap-subtitle">Explora los conceptos y sus relaciones</p>
+                    </div>
+                    <div class="mindmap-controls">
+                        <button class="control-btn" id="zoomIn" title="Acercar">🔍+</button>
+                        <button class="control-btn" id="zoomOut" title="Alejar">🔍-</button>
+                        <button class="control-btn" id="resetZoom" title="Restablecer">🏠</button>
+                        <div class="control-divider"></div>
+                        <button class="control-btn" id="exportBtn" title="Exportar">💾</button>
+                        <button class="control-btn secondary" id="newMindmapBtn" title="Crear nuevo">➕</button>
+                    </div>
+                </div>
+                
+                <div class="mindmap-container">
+                    <div id="previewContainer" class="mindmap-canvas">
+                        <!-- Mind map nodes will be rendered here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="status-content" id="statusInfo">
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Listo para generar</span>
+                </div>
+                <div class="status-details" id="statusDetails"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="claude-integration.js"></script>
+    <script src="script-modern.js"></script>
+</body>
+</html>
